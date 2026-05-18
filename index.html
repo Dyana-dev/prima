@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sosial Business Model Canvas - MKWK PRIMAKARA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 9px;
+    background: #fff;
+    width: 1200px;
+    min-height: 750px;
+  }
+
+  .page {
+    width: 1200px;
+    background: #fff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background wave/shape */
+  .page::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 220px;
+    background: linear-gradient(135deg, #00a8cc 0%, #0077b6 50%, #005f8e 100%);
+    clip-path: ellipse(110% 100% at 50% 100%);
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(90deg, #0077b6 0%, #00a8cc 60%, #e0f7ff 100%);
+    padding: 10px 14px;
+    min-height: 70px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #fff 30%, #e0f0ff 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-text {
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .logo-text .stmik {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  .logo-text .primakara {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .header-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .header-title h1 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #003d6b;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+    line-height: 1.2;
+  }
+
+  .header-title h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #005080;
+    letter-spacing: 0.5px;
+  }
+
+  .header-info {
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 8.5px;
+    color: #003d6b;
+    line-height: 1.6;
+    padding-left: 10px;
+    border-left: 2px solid rgba(0,80,130,0.3);
+  }
+
+  .header-info .info-row {
+    display: flex;
+    gap: 4px;
+  }
+
+  .header-info .label { font-weight: 700; white-space: nowrap; }
+
+  /* ===== CONTENT GRID ===== */
+  .content {
+    position: relative;
+    z-index: 1;
+    padding: 8px 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Row 1 */
+  .row1 {
+    display: grid;
+    grid-template-columns: 1fr 210px 175px;
+    gap: 6px;
+    min-height: 160px;
+  }
+
+  /* Row 2 */
+  .row2 {
+    display: grid;
+    grid-template-columns: 185px 155px 155px 180px 130px 140px;
+    gap: 6px;
+    min-height: 140px;
+  }
+
+  /* Row 3 */
+  .row3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    min-height: 110px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid #b8dff0;
+    border-radius: 6px;
+    padding: 8px 9px;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0,100,160,0.08);
+  }
+
+  .card-title {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #005080;
+    border-bottom: 1.5px solid #b8dff0;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+    text-transform: none;
+    letter-spacing: 0.2px;
+  }
+
+  .card-body {
+    font-size: 8.2px;
+    color: #222;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  /* Special accent cards */
+  .card-accent {
+    background: linear-gradient(135deg, #e8f6ff 0%, #cceeff 100%);
+    border-color: #0077b6;
+  }
+
+  .card-accent .card-title {
+    color: #003d6b;
+  }
+
+  .card-highlight {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+    border-color: #f0c040;
+  }
+
+  .card-highlight .card-title {
+    color: #7a5800;
+    border-bottom-color: #f0c040;
+  }
+
+  .card-green {
+    background: linear-gradient(135deg, #f0fff4 0%, #d4f5e2 100%);
+    border-color: #28a745;
+  }
+
+  .card-green .card-title {
+    color: #145214;
+    border-bottom-color: #28a745;
+  }
+
+  .card-blue-dark {
+    background: linear-gradient(135deg, #003d6b 0%, #005080 100%);
+    border-color: #0077b6;
+  }
+
+  .card-blue-dark .card-title {
+    color: #a8d8f0;
+    border-bottom-color: rgba(168,216,240,0.4);
+  }
+
+  .card-blue-dark .card-body {
+    color: #cce8f8;
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <!-- STMIK Primakara logo representation -->
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="#0077b6" stroke="#005080" stroke-width="1"/>
+          <polygon points="22,6 37,14 37,30 22,38 7,30 7,14" fill="#fff" stroke="none"/>
+          <text x="22" y="26" text-anchor="middle" font-size="9" font-weight="bold" fill="#0077b6" font-family="Arial">AP</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="stmik">UNIVERSITY</div>
+        <div class="primakara">PRIMAKARA</div>
+      </div>
+    </div>
+
+    <div class="header-title">
+      <h1>SOSIAL BUISNESS MODEL CANVAS</h1>
+      <h2>MATA KULIAH MKWK PRIMAKARA</h2>
+    </div>
+
+    <div class="header-info">
+      <div class="info-row"><span class="label">Ketua :</span>&nbsp;I Made Widia Pratama ( 2501020008 )</div>
+      <div class="info-row"><span class="label">Anggota :</span>&nbsp;Kadek Java Gunawan( 2501020029 )</div>
+      <div class="info-row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I Putu Yudha Mulya Prasetya( 2501020014 )</div>
+      <div class="info-row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I Putu Dharma Dinara Putra ( 2501020034 )</div>
+      <div class="info-row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I Putu Bayu Arisnaya ( 2501020032 )</div>
+      <div class="info-row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I Made Dwi Indra Yana ( 2501020050 )</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ROW 1 -->
+    <div class="row1">
+
+      <!-- A. Judul dan Tujuan -->
+      <div class="card card-accent">
+        <div class="card-title">A. Judul dan Tujuan Proyek MKWK</div>
+        <div class="card-body">
+          <strong>"Promosi digital UMKM salted Bund"</strong><br><br>
+          Kami berkontribusi dalam membantu meningkatkan daya tarik dan jangkauan pemasaran UMKM salted bund melalui kegiatan promosi digital dengan pembuatan konten digital kreatif dan konten di media sosial. Kegiatan ini bertujuan untuk meningkatkan brand awareness memperluas jangkauan konsumen serta mendorong peningkatan minat beli dan penjualan produk.<br><br>
+          Upaya promosi digital ini mencerminkan nilai Pancasila ke-2 yaitu kemanusiaan yang adil dan beradab melalui penyampaian informasi produk yang jujur transparan dan bertanggung jawab kepada konsumen. Selain itu kegiatan ini juga sejalan dengan nilai keagamaan seperti Tri kaya parisudha dan Tri Hita Karana yang menekankan keharmonisan dalam berpikir berkata dan bertindak serta menjaga hubungan yang baik antara pelaku UMKM dan konsumen.
+        </div>
+      </div>
+
+      <!-- F. Stakeholder -->
+      <div class="card">
+        <div class="card-title">F. Stakeholder / Mitra</div>
+        <div class="card-body">
+          Pemilik dan pegawai Salted Bund serta, Primakara University
+        </div>
+      </div>
+
+      <!-- Tantangan -->
+      <div class="card card-highlight">
+        <div class="card-title">Tantangan</div>
+        <div class="card-body">
+          Tantangan yang kami sekelompok dapatkan dibagian menejement waktu karna setiap anggota memiliki kesibukan masing masing dan pencarian ide konten serta pengimplementasian ide konten yang kita dapatkan
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="row2">
+
+      <!-- B. Masalah -->
+      <div class="card">
+        <div class="card-title">B. Masalah</div>
+        <div class="card-body">
+          Kami telah melakukan wawancara dengan pemilik UMKM salted bund untuk memahami kondisi yang ada berdasarkan hasil wawancara kami menyimpulkan bahwa UMKM ini memiliki kekurangan dalam penyediaan ide konten pemasaran digital dikarenakan kesibukan pemilik dalam penyajian secara offline atau manual yang masih harus mencari konsumen ke pinggir pantai
+        </div>
+      </div>
+
+      <!-- C. Solusi -->
+      <div class="card card-accent">
+        <div class="card-title">C. Solusi yang Ditawarkan</div>
+        <div class="card-body">
+          Membantu dalam pembuatan ide konten dan membuat konten promosi di media sosial seperti Instagram dan Tik tok
+        </div>
+      </div>
+
+      <!-- D. Saran -->
+      <div class="card">
+        <div class="card-title">D. Saran / Penerima Manfaat</div>
+        <div class="card-body">
+          Pemilik UMKM salted bund dibuatkan konten agar apapun informasi yang kita sampaikan bisa diterima dengan baik baik itu promosi ataupun lokasi
+        </div>
+      </div>
+
+      <!-- E. Bentuk Kegiatan -->
+      <div class="card card-accent">
+        <div class="card-title">E. Bentuk Kegiatan</div>
+        <div class="card-body">
+          Ide yang kami terapkan untuk membantu UMKM Salted Bund adalah dengan membuat konten video untuk promosi dan informasi seputar daerah toko atau memperkenalkan area toko dan produk atau makanan yang dijual
+        </div>
+      </div>
+
+      <!-- Waktu -->
+      <div class="card card-blue-dark">
+        <div class="card-title">Waktu</div>
+        <div class="card-body">
+          Waktu pelaksanaan proyek :<br><br>
+          Dimulai 06 Desember 2025 - 03 Januari 2026
+        </div>
+      </div>
+
+      <!-- Biaya -->
+      <div class="card card-green">
+        <div class="card-title">Biaya yang Dibutuhkan</div>
+        <div class="card-body">
+          Stand poster 30.000<br>
+          Canva pro 95.000<br>
+          Surat Ketersediaan Mitra &amp; Map : Rp 2.000
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row3">
+
+      <!-- Hasil Kegiatan Proyek Sosial -->
+      <div class="card card-accent">
+        <div class="card-title">Hasil Kegiatan Proyek Sosial</div>
+        <div class="card-body">
+          Hasil dari proyek kami adalah tersedianya poster yang lengkap untuk keperluan promosi dan informasi dengan ini UMKM tidak lagi perlu menggunakan tulisan manual di kertas atau menyampaikan informasi secara lisan selain itu kami juga telah membuat 7 konten video dengan tujuan membantu promosi digital dan membuat kemungkinan toko semakin dikenal jadi lebih besar
+        </div>
+      </div>
+
+      <!-- Dampak dari Hasil Kegiatan -->
+      <div class="card">
+        <div class="card-title">Dampak dari Hasil Kegiatan</div>
+        <div class="card-body">
+          Meningkatkan efisiensi dan profesionalisme dalam penyampaian informasi kepada pelanggan kini kios salted bund memiliki poster dan beberapa video konten di media sosial yang membantu dalam promosi dan informasi sehingga pelanggan jauh lebih mudah memahami penawaran tanpa harus bergantung pada penjelasan lisan atau tulisan manual selain itu karyawan salted bund juga diuntungkan dengan adanya bantuan dari kami dalam pembuatan konten promosi yang memungkinkan mereka untuk memperbarui informasi dengan cepat tanpa mengganggu pekerjaan utama mereka
+        </div>
+      </div>
+
+      <!-- Gambaran Bentuk Keberlanjutan Pasca Proyek -->
+      <div class="card card-highlight">
+        <div class="card-title">Gambaran Bentuk Keberlanjutan Pasca Proyek</div>
+        <div class="card-body">
+          Kami menyediakan kalender guideline untuk memberikan saran waktu terbaik untuk jadwal pembuatan konten dan rekomendasi hari yang baik untuk membuat konten
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- end content -->
+
+</div><!-- end page -->
+</body>
+</html>
